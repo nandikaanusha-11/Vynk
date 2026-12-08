@@ -16,6 +16,7 @@ export const connect_to_socket=(server)=>{
 
    io.on("connection",(socket)=>{
       socket.on("accept-call",(path)=>{
+        console.error("BACKEND RECEIVED accept-call:", path, socket.id);
          if(connections[path]===undefined){
             connections[path]=[]
          }
